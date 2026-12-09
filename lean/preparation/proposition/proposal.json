@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Work in $\\mathbb{F}_2[x]$ and let $M=x^2+x+1$.",
+      "id": "ring-and-multiplier",
+      "lean_fragment": "noncomputable def GallardoRahavandrainyCollatz311.M : (ZMod 2)[X] := X ^ 2 + X + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A polynomial is odd if it is coprime to $x(x+1)$. For any nonzero $S\\in\\mathbb{F}_2[x]$, let $\\operatorname{odd}(S)=S/(x^{v_x(S)}(x+1)^{v_{x+1}(S)})$ be its odd part, where the valuations are the multiplicities of the indicated factors.",
+      "id": "odd-part",
+      "lean_fragment": "noncomputable def GallardoRahavandrainyCollatz311.oddPart (S : (ZMod 2)[X]) : (ZMod 2)[X] :=\n  S /ₘ (X ^ S.rootMultiplicity 0 * (X - C 1) ^ S.rootMultiplicity 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a nonzero starting polynomial $A$, set $A_1=\\operatorname{odd}(A)$ and $A_{2k+3}=\\operatorname{odd}(1+M A_{2k+1})$ for $k\\ge 0$.",
+      "id": "odd-sequence",
+      "lean_fragment": "noncomputable def GallardoRahavandrainyCollatz311.oddSeq (A : (ZMod 2)[X]) : ℕ → (ZMod 2)[X]\n  | 0 => GallardoRahavandrainyCollatz311.oddPart A\n  | k + 1 => GallardoRahavandrainyCollatz311.oddPart\n      (1 + GallardoRahavandrainyCollatz311.M * GallardoRahavandrainyCollatz311.oddSeq A k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\ell_A$ be the number of terms in the odd subsequence from $A_1$ through its first occurrence of $1$, including that occurrence.",
+      "id": "length",
+      "lean_fragment": "noncomputable def GallardoRahavandrainyCollatz311.collatzLength (A : (ZMod 2)[X]) : ℕ :=\n  sInf {k : ℕ | GallardoRahavandrainyCollatz311.oddSeq A k = 1} + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$n$ is a natural number with $n\\ge 2$, and $A=(M^2+M+1)^n$ in $\\mathbb{F}_2[x]$.",
+      "id": "family-and-bound",
+      "lean_fragment": "  ∀ n : ℕ, 2 ≤ n →\n    GallardoRahavandrainyCollatz311.collatzLength\n      ((GallardoRahavandrainyCollatz311.M ^ 2 + GallardoRahavandrainyCollatz311.M + 1) ^ n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every natural number $n\\ge 2$, the starting polynomial $A=(M^2+M+1)^n$ has $\\ell_A=n+1$.",
+      "id": "exact-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →\n    GallardoRahavandrainyCollatz311.collatzLength\n      ((GallardoRahavandrainyCollatz311.M ^ 2 + GallardoRahavandrainyCollatz311.M + 1) ^ n) = n + 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-26f10ec843358c0a8542e9ffa3c0335b560b933b",
+  "reading": {
+    "en": {
+      "contribution": "The formal target states the exact formula for every natural exponent at least two, computing the odd part by root multiplicities and the length by the first hit of one.",
+      "credit": "Luis H. Gallardo and Olivier Rahavandrainy posed Conjecture 3.11 in 2023. Their Lemma 3.2 with r = 1 gives the power-of-two exponent subfamily. A later TrureTuring theorem proves the full conjecture.",
+      "motivation": "A nonzero binary polynomial reaches one under the Collatz recurrence. Conjecture 3.11 asks for the exact inclusive length of the odd subsequence along a family of powers.",
+      "statement": "Work in $\\mathbb{F}_2[x]$ and let $M=x^2+x+1$. A polynomial is odd if it is coprime to $x(x+1)$. For any nonzero $S\\in\\mathbb{F}_2[x]$, let $\\operatorname{odd}(S)=S/(x^{v_x(S)}(x+1)^{v_{x+1}(S)})$ be its odd part, where the valuations are the multiplicities of the indicated factors.\n\nFor a nonzero starting polynomial $A$, set $A_1=\\operatorname{odd}(A)$ and $A_{2k+3}=\\operatorname{odd}(1+M A_{2k+1})$ for $k\\ge 0$. Let $\\ell_A$ be the number of terms in the odd subsequence from $A_1$ through its first occurrence of $1$, including that occurrence.\n\nProve that for every natural number $n\\ge 2$, the starting polynomial $A=(M^2+M+1)^n$ has $\\ell_A=n+1$.",
+      "title": "Gallardo–Rahavandrainy Conjecture 3.11 on binary polynomial Collatz lengths"
+    },
+    "zh": {
+      "contribution": "形式目标用根的重数定义奇部分，用首次命中的下标加一计算长度，并对每个不小于二的自然数指数断言该等式。",
+      "credit": "Luis H. Gallardo 和 Olivier Rahavandrainy 于 2023 年提出猜想 3.11。其引理 3.2 取 r = 1 可得指数为二的幂的情形。完整猜想由后续 TrureTuring 定理证明。",
+      "motivation": "二元多项式的 Collatz 奇子序列最终到达常数多项式一。猜想 3.11 询问规定的多项式幂族中，从首个奇项到首次到达一的确切项数。",
+      "statement": "在 $\\mathbb{F}_2[x]$ 中令 $M=x^2+x+1$。与 $x(x+1)$ 互素的多项式称为奇多项式。对任意非零的 $S\\in\\mathbb{F}_2[x]$，定义其奇部分为 $\\operatorname{odd}(S)=S/(x^{v_x(S)}(x+1)^{v_{x+1}(S)})$，其中两个赋值分别是所示因子的重数。\n\n从非零多项式 $A$ 出发，令 $A_1=\\operatorname{odd}(A)$，并对 $k\\ge 0$ 令 $A_{2k+3}=\\operatorname{odd}(1+M A_{2k+1})$。设 $\\ell_A$ 为奇子序列从 $A_1$ 到首次出现 $1$ 的项数，含这一项 $1$。\n\n证明对每个自然数 $n\\ge 2$，起始多项式 $A=(M^2+M+1)^n$ 的长度为 $\\ell_A=n+1$。",
+      "title": "Gallardo–Rahavandrainy 猜想 3.11（二元多项式的 Collatz 序列长度）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-221404-C6F9-GallardoRahavandrainyBinaryCollatz311",
+  "review_scope": {
+    "boundary_cases": "The exponent two is included. If the first odd term is one, the inclusive length is one. All target initial polynomials are nonzero by their leading term.",
+    "correspondence": {
+      "conclusion": "The inclusive length of the odd subsequence equals n + 1 for every eligible n, in the direction of proving the conjecture.",
+      "correspondence": "The source odd term with label 2k+1 is oddSeq A k. The infimum of the nonempty natural hitting set is its first index, and adding one counts both endpoints.",
+      "definitions": "Section 1 p. 2 defines M, the odd part and the recurrence. Corollary 2.9 p. 5 gives the finite odd sequence through one.",
+      "hypotheses": "The exponent n is a natural number at least two. The initial polynomial is the prescribed power in (ZMod 2)[X] and is nonzero by monicity.",
+      "reviewer": "site-review-R6cY9u8vqjEK4amiiauJrYD2v5dGXyZUp35fvaWFzQo",
+      "scope": "The target covers the full family and exact exponent range of Conjecture 3.11. Conjectures 3.12 and 3.13 in §3.10 study a different family.",
+      "source_statement": "Conjecture 3.11 in §3.9 p. 15 of arXiv:2308.01181v2 asserts length n + 1 for the starting polynomial (M²+M+1) to the power n for each natural n at least two."
+    },
+    "dependencies": "The frozen target uses Mathlib polynomial operations, natural recursion and the natural infimum. The separately submitted solution uses the pinned TrureTuring result.",
+    "domains": "The orbit is in Polynomial (ZMod 2) and starts at a nonzero polynomial. The exponent, step indices, and length are natural numbers.",
+    "nonvacuity": "The exponent two satisfies the hypothesis. The source proves termination for the nonzero starting values, which makes the set of hit indices inhabited.",
+    "preparer": "site-publication-26f10ec843358c0a8542e9ffa3c0335b560b933b",
+    "reviewer": "site-review-R6cY9u8vqjEK4amiiauJrYD2v5dGXyZUp35fvaWFzQo",
+    "source_sha256": "e2b464ec18b0398064f3ff644dc95f0551bfb4a9c3c45cb17bb63bb90e24374c",
+    "target_digest": "f5576a1ac9bd31cef8804f7b68d9bfbdc26f79f9ca51a8943f71e6b7a8d1cc32"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Luis H. Gallardo",
+      "Olivier Rahavandrainy"
+    ],
+    "locator": "§3.9, Conjecture 3.11, p. 15. The polynomial M and the recurrence are defined in §1, p. 2. See Corollary 2.9, p. 5, for the odd subsequence and its length.",
+    "path": "README.md",
+    "prior_credit": "In §3.9, Gallardo and Rahavandrainy cite Lemma 3.3 (p. 7) for the power-of-two exponent case. The case also follows from Lemma 3.2 (p. 6) with r = 1. TrureTuring proves the full conjecture in D5.S1.Recurrence.GallardoRahavandrainyBinaryCollatz.result at commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+    "revision": "26f10ec843358c0a8542e9ffa3c0335b560b933b",
+    "sha256": "e2b464ec18b0398064f3ff644dc95f0551bfb4a9c3c45cb17bb63bb90e24374c"
+  },
+  "source_digest": "e2b464ec18b0398064f3ff644dc95f0551bfb4a9c3c45cb17bb63bb90e24374c",
+  "sources": {
+    "README.md": {
+      "sha256": "e2b464ec18b0398064f3ff644dc95f0551bfb4a9c3c45cb17bb63bb90e24374c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Field.ZMod\nimport Mathlib.Algebra.Polynomial.Degree.SmallDegree\nimport Mathlib.Probability.Process.HittingTime\nimport Mathlib.RingTheory.Algebraic.Basic\n\nopen Polynomial\n\n/-- The polynomial used in the binary polynomial Collatz recurrence. -/\nnoncomputable def GallardoRahavandrainyCollatz311.M : (ZMod 2)[X] := X ^ 2 + X + 1\n\n/-- Remove all factors of X and X + 1, using X - 1 = X + 1 over ZMod 2. -/\nnoncomputable def GallardoRahavandrainyCollatz311.oddPart (S : (ZMod 2)[X]) : (ZMod 2)[X] :=\n  S /ₘ (X ^ S.rootMultiplicity 0 * (X - C 1) ^ S.rootMultiplicity 1)\n\n/-- The source term A_(2k+1) at zero-based index k. -/\nnoncomputable def GallardoRahavandrainyCollatz311.oddSeq (A : (ZMod 2)[X]) : ℕ → (ZMod 2)[X]\n  | 0 => GallardoRahavandrainyCollatz311.oddPart A\n  | k + 1 => GallardoRahavandrainyCollatz311.oddPart\n      (1 + GallardoRahavandrainyCollatz311.M * GallardoRahavandrainyCollatz311.oddSeq A k)\n\n/-- Count the terms up to and including the first 1. -/\nnoncomputable def GallardoRahavandrainyCollatz311.collatzLength (A : (ZMod 2)[X]) : ℕ :=\n  sInf {k : ℕ | GallardoRahavandrainyCollatz311.oddSeq A k = 1} + 1\n\n/-- Gallardo and Rahavandrainy's Conjecture 3.11. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →\n    GallardoRahavandrainyCollatz311.collatzLength\n      ((GallardoRahavandrainyCollatz311.M ^ 2 + GallardoRahavandrainyCollatz311.M + 1) ^ n) = n + 1\n",
+    "state": "preparing",
+    "target_digest": "f5576a1ac9bd31cef8804f7b68d9bfbdc26f79f9ca51a8943f71e6b7a8d1cc32"
+  },
+  "target_id": "proposition"
+}
