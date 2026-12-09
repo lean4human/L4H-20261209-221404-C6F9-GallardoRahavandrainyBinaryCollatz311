@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-221404-C6F9-GallardoRahavandrainyBinaryCollatz311",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Work in $\\mathbb{F}_2[x]$ and let $M=x^2+x+1$. A polynomial is odd if it is coprime to $x(x+1)$. For any nonzero $S\\in\\mathbb{F}_2[x]$, let $\\operatorname{odd}(S)=S/(x^{v_x(S)}(x+1)^{v_{x+1}(S)})$ be its odd part, where the valuations are the multiplicities of the indicated factors.\n\nFor a nonzero starting polynomial $A$, set $A_1=\\operatorname{odd}(A)$ and $A_{2k+3}=\\operatorname{odd}(1+M A_{2k+1})$ for $k\\ge 0$. Let $\\ell_A$ be the number of terms in the odd subsequence from $A_1$ through its first occurrence of $1$, including that occurrence.\n\nProve that for every natural number $n\\ge 2$, the starting polynomial $A=(M^2+M+1)^n$ has $\\ell_A=n+1$.",
+          "title": "Gallardo–Rahavandrainy Conjecture 3.11 on binary polynomial Collatz lengths",
+          "value": "The conjecture gives the exact odd-subsequence length for every power in this family, extending the power-of-two subfamily treated in Lemma 3.3."
+        },
+        "zh": {
+          "statement": "在 $\\mathbb{F}_2[x]$ 中令 $M=x^2+x+1$。与 $x(x+1)$ 互素的多项式称为奇多项式。对任意非零的 $S\\in\\mathbb{F}_2[x]$，定义其奇部分为 $\\operatorname{odd}(S)=S/(x^{v_x(S)}(x+1)^{v_{x+1}(S)})$，其中两个赋值分别是所示因子的重数。\n\n从非零多项式 $A$ 出发，令 $A_1=\\operatorname{odd}(A)$，并对 $k\\ge 0$ 令 $A_{2k+3}=\\operatorname{odd}(1+M A_{2k+1})$。设 $\\ell_A$ 为奇子序列从 $A_1$ 到首次出现 $1$ 的项数，含这一项 $1$。\n\n证明对每个自然数 $n\\ge 2$，起始多项式 $A=(M^2+M+1)^n$ 的长度为 $\\ell_A=n+1$。",
+          "title": "Gallardo–Rahavandrainy 猜想 3.11（二元多项式的 Collatz 序列长度）",
+          "value": "该猜想给出这一族中每个幂的奇子序列的确切长度，将引理 3.3 的结论从指数为 2 的幂的情形推广到所有规定的指数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Luis H. Gallardo",
+          "Olivier Rahavandrainy"
+        ],
+        "locator": "§3.9, Conjecture 3.11, p. 15. The polynomial M and the recurrence are defined in §1, p. 2. See Corollary 2.9, p. 5, for the odd subsequence and its length.",
+        "path": "README.md",
+        "prior_credit": "In §3.9, Gallardo and Rahavandrainy cite Lemma 3.3 (p. 7) for the power-of-two exponent case. The case also follows from Lemma 3.2 (p. 6) with r = 1. TrureTuring proves the full conjecture in D5.S1.Recurrence.GallardoRahavandrainyBinaryCollatz.result at commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "revision": "26f10ec843358c0a8542e9ffa3c0335b560b933b",
+        "sha256": "e2b464ec18b0398064f3ff644dc95f0551bfb4a9c3c45cb17bb63bb90e24374c"
+      },
+      "state": "preparing",
+      "target_digest": "f5576a1ac9bd31cef8804f7b68d9bfbdc26f79f9ca51a8943f71e6b7a8d1cc32"
+    }
+  }
 }
