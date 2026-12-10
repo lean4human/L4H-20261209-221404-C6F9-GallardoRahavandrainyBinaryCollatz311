@@ -24,6 +24,30 @@
           "value": "该猜想给出这一族中每个幂的奇子序列的确切长度，将引理 3.3 的结论从指数为 2 的幂的情形推广到所有规定的指数。"
         }
       },
+      "review": {
+        "boundary_cases": "The exponent two is included. If the first odd term is one, the inclusive length is one. All target initial polynomials are nonzero by their leading term.",
+        "correspondence": {
+          "conclusion": "The inclusive length of the odd subsequence equals n + 1 for every eligible n, in the direction of proving the conjecture.",
+          "correspondence": "The source odd term with label 2k+1 is oddSeq A k. The infimum of the nonempty natural hitting set is its first index, and adding one counts both endpoints.",
+          "definitions": "Section 1 p. 2 defines M, the odd part and the recurrence. Corollary 2.9 p. 5 gives the finite odd sequence through one.",
+          "hypotheses": "The exponent n is a natural number at least two. The initial polynomial is the prescribed power in (ZMod 2)[X] and is nonzero by monicity.",
+          "reviewer": "site-review-R6cY9u8vqjEK4amiiauJrYD2v5dGXyZUp35fvaWFzQo",
+          "scope": "The target covers the full family and exact exponent range of Conjecture 3.11. Conjectures 3.12 and 3.13 in §3.10 study a different family.",
+          "source_statement": "Conjecture 3.11 in §3.9 p. 15 of arXiv:2308.01181v2 asserts length n + 1 for the starting polynomial (M²+M+1) to the power n for each natural n at least two."
+        },
+        "dependencies": "The frozen target uses Mathlib polynomial operations, natural recursion and the natural infimum. The separately submitted solution uses the pinned TrureTuring result.",
+        "domains": "The orbit is in Polynomial (ZMod 2) and starts at a nonzero polynomial. The exponent, step indices, and length are natural numbers.",
+        "evidence": {
+          "audit_sha256": "1ab59237a7e67ea81d3e1bec2e7b076cf45dd1c90582e593681bb14bb4663c65",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f1c63192885382dae76c54ecfeadbc7e73df7301ac42a7620fee045a101fe915"
+        },
+        "nonvacuity": "The exponent two satisfies the hypothesis. The source proves termination for the nonzero starting values, which makes the set of hit indices inhabited.",
+        "preparer": "site-publication-26f10ec843358c0a8542e9ffa3c0335b560b933b",
+        "reviewer": "site-review-R6cY9u8vqjEK4amiiauJrYD2v5dGXyZUp35fvaWFzQo",
+        "source_sha256": "e2b464ec18b0398064f3ff644dc95f0551bfb4a9c3c45cb17bb63bb90e24374c",
+        "target_digest": "f5576a1ac9bd31cef8804f7b68d9bfbdc26f79f9ca51a8943f71e6b7a8d1cc32"
+      },
       "source": {
         "authors": [
           "Luis H. Gallardo",
@@ -35,7 +59,7 @@
         "revision": "26f10ec843358c0a8542e9ffa3c0335b560b933b",
         "sha256": "e2b464ec18b0398064f3ff644dc95f0551bfb4a9c3c45cb17bb63bb90e24374c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f5576a1ac9bd31cef8804f7b68d9bfbdc26f79f9ca51a8943f71e6b7a8d1cc32"
     }
   }

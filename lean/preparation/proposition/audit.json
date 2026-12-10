@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The multiplier takes value one at zero and at one in the binary field, as required for oddness.",
+      "clause": "ring-and-multiplier",
+      "conclusion": "The Lean target fixes the same polynomial M for the recurrence and the chosen power family.",
+      "definitions": "The ring (ZMod 2)[X] is F₂[x]. The Lean quadratic X ^ 2 + X + 1 is M.",
+      "dependencies": "Mathlib supplies ZMod, the polynomial ring, its natural powers, and the indeterminate X.",
+      "hypotheses": "The base ring has characteristic two, as specified in the paper’s binary-polynomial construction.",
+      "nonvacuity": "The leading coefficient of the fixed quadratic is one, so the multiplier is a nonzero polynomial.",
+      "quantifiers": "The same coefficient field and multiplier are used throughout the sequence for every admissible exponent.",
+      "scope_and_credit": "The fixed field and quadratic M come from Gallardo and Rahavandrainy, §1 p. 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An odd S is unchanged because both multiplicities are zero. The total Lean function also has a value at zero, outside this source clause.",
+      "clause": "odd-part",
+      "conclusion": "Monic division by that product returns exactly the source’s odd quotient, which is coprime to X(X+1).",
+      "definitions": "The valuations of the factors X and X+1 are the root multiplicities at zero and one. X minus one is X plus one in characteristic two.",
+      "dependencies": "This definition uses polynomial rootMultiplicity and monic division from Mathlib.",
+      "hypotheses": "When S is nonzero, both full monic factor powers divide S and their product divides S because the roots are distinct.",
+      "nonvacuity": "For S = 1 the quotient is 1. For any nonzero S the factorization leaves a nonzero odd quotient.",
+      "quantifiers": "The written definition applies to every nonzero S with coefficients in the binary field.",
+      "scope_and_credit": "The valuations and coprimality condition are the source definitions on p. 2, expressed as an exact quotient in the manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0 the step moves from A₁ through A₂ to A₃. From one the step returns one because 1+M = X(X+1).",
+      "clause": "odd-sequence",
+      "conclusion": "The base clause returns the odd part of A. The successor gives the odd part of one plus M times the preceding odd term.",
+      "definitions": "The Lean term oddSeq A k corresponds to the source term with index 2k+1, and one Lean step passes through the next even term.",
+      "dependencies": "The recursion uses natural indices, the fixed multiplier M, and the exact odd-part operation of the preceding clause.",
+      "hypotheses": "The source starts from nonzero A. A nonzero odd term multiplied by M has degree at least two, so adding one leaves a nonzero numerator.",
+      "nonvacuity": "Each target starting power is monic and nonzero, so its first odd part is defined by the original factorization.",
+      "quantifiers": "For each nonzero starting polynomial A, the recursion ranges over natural step indices k beginning at zero.",
+      "scope_and_credit": "The paper’s p. 2 recurrence includes even terms. Combining two consecutive transformations gives the frozen odd-only recurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If A₁ already equals one, the first index is zero and the count is one. Further copies of one leave the first index unchanged.",
+      "clause": "length",
+      "conclusion": "The term count runs from the initial odd term through the first constant polynomial one, including that term.",
+      "definitions": "For a nonempty subset of natural numbers the infimum is its smallest index. The added one converts that index to the inclusive term count.",
+      "dependencies": "The formal definition uses natural-number sInf and the already defined oddSeq. Source termination justifies interpreting the infimum as a hit.",
+      "hypotheses": "Theorem 1.2 and Corollary 2.9 ensure the odd sequence reaches one for the nonzero starts in scope.",
+      "nonvacuity": "All powers in the target have leading coefficient one, so the source’s termination guarantee applies and the hitting set is inhabited.",
+      "quantifiers": "For every nonzero starting polynomial in the source, the hitting set ranges over its natural odd-sequence indices.",
+      "scope_and_credit": "The inclusive odd length is the convention in Corollary 2.9, p. 5, also used in the examples in §3.9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest allowed exponent is two. Exponents zero and one are outside the stated conjecture.",
+      "clause": "family-and-bound",
+      "conclusion": "The length is evaluated at the given family member for each eligible natural exponent.",
+      "definitions": "The exponent applies to the whole polynomial M squared plus M plus one over the binary field.",
+      "dependencies": "This clause uses natural exponentiation in the fixed polynomial ring and the same M defined in §1.",
+      "hypotheses": "The hypothesis is exactly n ≥ 2. The target substitutes the prescribed polynomial directly for A.",
+      "nonvacuity": "The value n = 2 satisfies the hypothesis and gives a monic nonzero polynomial of degree eight.",
+      "quantifiers": "The proposition quantifies over natural numbers n and imposes 2 ≤ n before asserting the length formula.",
+      "scope_and_credit": "The entire family and its lower bound are from the statement of Conjecture 3.11, §3.9 p. 15.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula includes n = 2 and applies to odd exponents as well as even ones. The example at n = 9 has length ten.",
+      "clause": "exact-equality",
+      "conclusion": "The registered positive proposition states that the length equals n + 1 as a natural number for each eligible n.",
+      "definitions": "The left side uses the inclusive odd-subsequence length of the n-th power of M²+M+1, with the earlier definitions.",
+      "dependencies": "The proposition uses collatzLength and M. The later TrureTuring result provides a separate proof of the same claim.",
+      "hypotheses": "The only premise on the exponent is the natural lower bound, and the source equality prescribing A is consumed by substitution.",
+      "nonvacuity": "The premise holds at n = 2, and every nonzero start in the family reaches one by the paper’s termination result.",
+      "quantifiers": "For every natural n, Lean makes the inequality 2 ≤ n imply the equality for the prescribed initial value.",
+      "scope_and_credit": "The paper posed the full conjecture in 2023. Its Lemma 3.2 with r = 1 gives the power-of-two exponent subfamily.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f1c63192885382dae76c54ecfeadbc7e73df7301ac42a7620fee045a101fe915",
+  "repository": "lean4human/L4H-20261209-221404-C6F9-GallardoRahavandrainyBinaryCollatz311",
+  "reviewer_operation": "site-review-R6cY9u8vqjEK4amiiauJrYD2v5dGXyZUp35fvaWFzQo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The p. 2 definitions of the binary polynomial ring, multiplier, factor valuations and odd recurrence account for the objects used in Conjecture 3.11 on p. 15. Corollary 2.9 on p. 5 gives the finite odd subsequence and counts its terminal one. The README and frozen Lean target retain the entire initial family, natural exponent bound, and exact equality of the conjecture.",
+  "source_digest": "e2b464ec18b0398064f3ff644dc95f0551bfb4a9c3c45cb17bb63bb90e24374c",
+  "target_id": "proposition"
+}
